@@ -92,3 +92,17 @@ When a vision rider starts mid-year, allowances and frequency limits SHALL NOT b
 - **GIVEN** a rider effective date is 2025-10-01
 - **WHEN** a member has used their exam frequency limit on the medical plan earlier in 2025
 - **THEN** the vision rider frequency limits reset, and the member can use a full year of benefits starting 2025-10-01
+
+
+### Requirement: Eligibility file format for Fabrikam Vision Services
+The weekly eligibility file sent to Fabrikam Vision Services MUST conform to Fabrikam's published file specification, including all required data fields (member ID, effective date, dependent indicator, and coverage termination date when applicable) in the format and encoding Fabrikam specifies.
+
+#### Scenario: Eligibility file meets Fabrikam format requirements
+- **GIVEN** Fabrikam Vision Services publishes a file format specification
+- **WHEN** an eligibility analyst prepares the weekly eligibility file for vision rider members
+- **THEN** the file includes all required fields and conforms to Fabrikam's format specification
+
+#### Scenario: Eligibility file is rejected due to format mismatch
+- **GIVEN** Fabrikam Vision Services receives an eligibility file that does not conform to their published specification
+- **WHEN** Fabrikam attempts to process the file
+- **THEN** Fabrikam rejects the file and notifies the team of the format error
